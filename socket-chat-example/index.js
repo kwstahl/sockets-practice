@@ -13,8 +13,13 @@ app.get('/',(req,res)=>{
 
 io.on('connection', (socket) => {
     socket.on('chat message', (msg)=>{
-        console.log('message', msg);
+        console.log('CHAT', msg);
         io.emit('chat message', msg);
+    });
+
+    socket.on('test message', (msg)=>{
+        console.log('TEST', msg);
+        io.emit('test message', msg);
     });
 });
 
